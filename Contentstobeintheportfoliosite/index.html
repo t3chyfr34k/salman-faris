@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Software developer portfolio">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" id="navName"></a>
+  <div class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <button id="theme" aria-label="Toggle theme">Theme</button>
+</div></nav>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="badge"><i></i><span id="status"></span></div>
+    <h1 id="headline"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="cta" id="cta"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section id="projects"><h2>Featured projects</h2><div class="grid" id="projectGrid"></div></section>
+  <section id="skills"><h2>Skills</h2><div class="skills" id="skillGrid"></div></section>
+  <section id="experience"><h2>Experience &amp; education</h2><div class="tl" id="timeline"></div></section>
+
+  <section id="academic"><h2>Academic projects</h2><div class="grid" id="academicGrid"></div></section>
+  <section id="certs"><h2>Certifications</h2><div class="card"><ul class="plain" id="certList"></ul></div></section>
+
+  <section id="contact" class="contact">
+    <h3 id="cTitle"></h3><p id="cText"></p>
+    <div class="cta" id="cLinks" style="justify-content:center"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

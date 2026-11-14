@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Workflow Diagrams</title>
+<style>
+:root{--bg:#f7f7f4;--surface:#fff;--text:#16181d;--muted:#5d6470;--line:#d9d9d2;--accent:#2f5bea;--soft:#e9eefe;--ok:#1f8a4c;--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--surface:#171a21;--text:#eceef2;--muted:#9aa1ae;--line:#2c313c;--accent:#7b9cff;--soft:#1c2440;--ok:#4cc380;--warn:#e0a24a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Segoe UI",sans-serif;padding:24px 16px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:26px;margin-bottom:6px}
+.banner{border:2px dashed var(--warn);color:var(--warn);padding:10px 14px;border-radius:10px;font-weight:600;font-size:14px;margin:14px 0 26px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+h2{font-size:18px;margin-bottom:4px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:1px 9px;margin-bottom:10px}
+p.note{color:var(--muted);font-size:13.5px;margin-top:12px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:10px}
+.node{flex:1 1 130px;min-width:130px;background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:13px}
+.node b{display:block;color:var(--accent);font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.node.db{background:transparent;border-style:dashed}
+.arrow{align-self:center;color:var(--muted);font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.box h3{font-size:13px;margin-bottom:6px;color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--soft)}
+/* generated UI mockup */
+.phone{max-width:420px;margin:14px auto 0;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);position:relative}
+.phone .x{position:absolute;top:10px;right:14px;color:#d12;font-weight:700}
+.phone h4{text-align:center;margin-bottom:12px}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
+.card{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:7px;display:flex;justify-content:space-between;background:var(--surface);font-size:13px}
+.card.sel{border-color:var(--accent);background:var(--soft)}
+.btnok{background:#1f8a4c;color:#fff;border-radius:8px;padding:8px 14px;text-align:center;font-weight:600;margin-top:12px;font-size:13px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.arrow{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Project workflow diagrams</h1>
+<p style="color:var(--muted)">Companion to PROJECT_BRIEF.md</p>
+<div class="banner">GENERATED — illustrative diagrams and a UI mockup. These are NOT screenshots of company software and contain no company data. Use them only alongside your own redacted screenshots.</div>
+
+<section>
+<span class="tag">Generated diagram</span>
+<h2>P1 · Age-group &amp; gender capture — data path</h2>
+<div class="flow">
+  <div class="node"><b>Angular</b>Popup on “Make Payment”. Validates age group + gender</div><div class="arrow">→</div>
+  <div class="node"><b>Angular model</b><code>customerAgeGroup</code>, <code>gender</code> on the invoice header</div><div class="arrow">→</div>
+  <div class="node"><b>Web API</b>InvoiceController maps the two fields</div><div class="arrow">→</div>
+  <div class="node"><b>DAL (C#)</b>Passes <code>@CustomerAgeGroup</code>, <code>@Gender</code></div><div class="arrow">→</div>
+  <div class="node db"><b>SQL Server</b>Stored procedure inserts invoice, then InvoiceCustomerDetails — same transaction</div>
+</div>
+<p class="note">Debugging path used: payload showed <code>customerAgeGroup: null</code> → value lost in the Angular layer (not the API) → dropdown binding replaced with explicit handlers.</p>
+</section>
+
+<section>
+<span class="tag">Generated UI mockup</span>
+<h2>P1 · Popup layout (final requested layout, illustrative)</h2>
+<div class="phone">
+  <span class="x">✕</span>
+  <h4>Select Customer Details</h4>
+  <div class="lbl">Gender</div>
+  <div class="card sel"><span>Female</span><span>✓</span></div>
+  <div class="card"><span>Male</span><span></span></div>
+  <div class="lbl">Age group</div>
+  <div class="card"><span>1 · Age band A</span></div>
+  <div class="card"><span>2 · Age band B</span></div>
+  <div class="card"><span>3 · Age band C</span></div>
+  <div class="card"><span>4 · Age band D</span></div>
+  <div class="btnok">Confirm &amp; Save</div>
+</div>
+<p class="note">Layout reflects the final request: gender first with Female preselected, age group as a vertical list, red × top-right, green confirm button. Labels are placeholders.</p>
+</section>
+
+<section>
+<span class="tag">Generated diagram</span>
+<h2>P2 · OMNI–TAP reconciliation — Sheet 3 logic</h2>
+<div class="flow">
+  <div class="node"><b>Input</b>TAP payout records</div>
+  <div class="node"><b>Input</b>System (OMNI) payment records</div><div class="arrow">→</div>
+  <div class="node"><b>Match key</b>TAP charge ID = System payment ID</div><div class="arrow">→</div>
+  <div class="node"><b>Sheet 3</b>Rows depend on the ticked checkbox</div>
+</div>
+<div class="two">
+  <div class="box"><h3>TAP Based</h3>Shows records <b>missing in TAP</b> but present in System.<br>Columns: Date · Store Name · Amount Mismatch · Order No · Payment ID</div>
+  <div class="box"><h3>System Based</h3>Shows records <b>missing in System</b> but present in TAP.<br>Columns: Date · Store Name · Amount Mismatch · Order No · Payment ID</div>
+</div>
+<p class="note">Sheets 1 and 2 are unchanged by this logic. The grid appears only after the Get button, controlled by a <code>reportFetched</code> flag.</p>
+</section>
+
+<section>
+<span class="tag">Generated diagram</span>
+<h2>P2 · Stored-procedure fix for blank invoice columns</h2>
+<div class="flow">
+  <div class="node"><b>Before</b>Invoice No / ID read from order-details table → NULL</div><div class="arrow">→</div>
+  <div class="node"><b>Fix</b>OUTER APPLY (TOP 1) on InvoiceHeader matched by online order number</div><div class="arrow">→</div>
+  <div class="node db"><b>After</b>ISNULL(invoice header value, old value) returned to the report</div>
+</div>
+</section>
+
+<section>
+<span class="tag">Generated diagram</span>
+<h2>P3 · SKU Invoice Details — query shape and the “0 days” bug</h2>
+<div class="flow">
+  <div class="node db"><b>InvoiceDetail</b>SKU lines</div><div class="arrow">+</div>
+  <div class="node db"><b>InvoiceHeader</b>Net amount, discount (LEFT JOIN on invoice no + store)</div><div class="arrow">+</div>
+  <div class="node db"><b>StoreMaster</b>Store name</div><div class="arrow">→</div>
+  <div class="node"><b>Grid</b>Invoice Price · Invoice Discount</div>
+</div>
+<table>
+  <tr><th>Stored limit</th><th><code>??</code> fallback to 60</th><th><code>Number(x) || 60</code></th></tr>
+  <tr><td>null / missing</td><td>60</td><td>60</td></tr>
+  <tr><td><b>0</b></td><td><b>0 → every search blocked</b></td><td>60</td></tr>
+  <tr><td>30</td><td>30</td><td>30</td></tr>
+</table>
+</section>
+
+<section>
+<span class="tag">Generated diagram</span>
+<h2>P4 · Brand-wise store filter — request flow</h2>
+<div class="flow">
+  <div class="node"><b>Angular</b>Brand / Country dropdown change</div><div class="arrow">→</div>
+  <div class="node"><b>Request</b><code>store?countryID=…&amp;brand=…</code></div><div class="arrow">→</div>
+  <div class="node"><b>DAL</b>Brand present → parameterised query on mapping table. Absent → original path</div><div class="arrow">→</div>
+  <div class="node db"><b>BrandWiseStoreMapping</b>Brand · Country · Store</div>
+</div>
+<p class="note">Country-only calls follow the original code path, so existing callers are unaffected.</p>
+</section>
+
+<section>
+<span class="tag">Generated diagram</span>
+<h2>P5 · Excel export — blank column root cause</h2>
+<table>
+  <tr><th>Code</th><th>Result</th></tr>
+  <tr><td><code>item.employeename</code></td><td>undefined (JavaScript is case-sensitive) → empty cells</td></tr>
+  <tr><td><code>item.employeeName</code></td><td>matches the API field → names appear</td></tr>
+</table>
+</section>
+</div>
+</body>
+</html>
