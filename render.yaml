@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: salman-faris-portfolio
+    name: salman-faris
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
