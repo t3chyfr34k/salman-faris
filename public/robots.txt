@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://t3chyfr34k.github.io/sitemap.xml

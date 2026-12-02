@@ -43,7 +43,6 @@ export function Projects({ onOpenProject }: ProjectsProps) {
               </div>
 
               <p className="text-sm leading-6 text-slate-300">{project.description}</p>
-              {project.imagePlaceholder && <div className="mt-5 h-48 rounded-2xl border border-dashed border-white/15 bg-slate-950/40" aria-label="Project image upload area" />}
               <div className="mt-5 flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-400">
                 <ArrowRight className="h-4 w-4 text-sky-200" />
                 {project.status}
