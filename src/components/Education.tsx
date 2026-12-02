@@ -1,4 +1,4 @@
-import { certifications } from '../xgewyguffwhc/hfqwe'
+import { certifications } from '../data/certifications'
 
 export function Education() {
   return (

@@ -1,4 +1,4 @@
-import { skillGroups } from '../xgewyguffwhc/plkjs'
+import { skillGroups } from '../data/skills'
 
 export function Skills() {
   return (
@@ -18,11 +18,8 @@ export function Skills() {
         <div className="grid gap-5 lg:grid-cols-2">
           {skillGroups.map((group) => (
             <article key={group.title} className="rounded-[1.8rem] border border-white/10 bg-white/3 p-6 backdrop-blur-xl">
-              <div className="mb-5 flex items-center justify-between gap-4">
+              <div className="mb-5">
                 <h3 className="text-xl font-medium text-white">{group.title}</h3>
-                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-slate-300">
-                  Domain
-                </span>
               </div>
 
               <p className="mb-5 text-sm leading-6 text-slate-300">{group.description}</p>

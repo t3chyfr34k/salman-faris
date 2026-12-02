@@ -1,5 +1,5 @@
 import { ArrowRight, Compass, ExternalLink, ShieldCheck } from 'lucide-react'
-import { portfolioProjects } from '../xgewyguffwhc/qwepjl'
+import { portfolioProjects } from '../data/portfolioData'
 
 type ProjectsProps = {
   onOpenProject: (slug: string) => void

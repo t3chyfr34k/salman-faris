@@ -1,17 +1,17 @@
-import { About } from './hfdew/kfjxwe'
-import { Contact } from './hfdew/rtyuio'
-import { Domains } from './hfdew/plmnbv'
-import { Education } from './hfdew/xjskqwe'
-import { Experience } from './hfdew/qjvbnm'
-import { Footer } from './hfdew/zqplmk'
-import { Hero } from './hfdew/mnbvczx'
-import { Labs } from './hfdew/asdkqwe'
-import { Navbar } from './hfdew/vbxplm'
-import { Projects } from './hfdew/jdhfksq'
-import { ProjectDetail } from './hfdew/qwepjl'
-import { Skills } from './hfdew/qwejksd'
+import { About } from './components/About'
+import { Contact } from './components/Contact'
+import { Workflows } from './components/Workflows'
+import { Education } from './components/Education'
+import { Experience } from './components/Experience'
+import { Footer } from './components/Footer'
+import { Hero } from './components/Hero'
+import { AcademicProjects } from './components/AcademicProjects'
+import { Navbar } from './components/Navbar'
+import { Projects } from './components/Projects'
+import { ProjectDetail } from './components/ProjectDetail'
+import { Skills } from './components/Skills'
 import { useEffect, useState } from 'react'
-import { useScrollProgress } from './jdhfks/qpxlwe'
+import { useScrollProgress } from './hooks/useScrollProgress'
 
 function readProjectSlug() {
   const hash = window.location.hash
@@ -26,6 +26,12 @@ function App() {
     const handleHashChange = () => setProjectSlug(readProjectSlug())
     window.addEventListener('hashchange', handleHashChange)
     return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  useEffect(() => {
+    const preventLongPressMenu = (event: Event) => event.preventDefault()
+    document.addEventListener('contextmenu', preventLongPressMenu)
+    return () => document.removeEventListener('contextmenu', preventLongPressMenu)
   }, [])
 
   useEffect(() => {
@@ -60,7 +66,7 @@ function App() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(141,158,194,0.14),transparent_30%),radial-gradient(circle_at_bottom_left,_rgba(52,211,153,0.08),transparent_25%)]" />
         <div className="absolute inset-0 -z-10 bg-grid bg-[length:40px_40px] opacity-40" />
         <Navbar />
-        {projectSlug ? <ProjectDetail slug={projectSlug} /> : <main><Hero /><About /><Skills /><Domains /><Projects onOpenProject={openProject} /><Labs /><Experience /><Education /><Contact /></main>}
+        {projectSlug ? <ProjectDetail slug={projectSlug} /> : <main><Hero /><About /><Skills /><Workflows /><Projects onOpenProject={openProject} /><AcademicProjects /><Experience /><Education /><Contact /></main>}
         <Footer />
       </div>
     </div>

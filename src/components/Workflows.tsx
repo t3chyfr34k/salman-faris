@@ -27,7 +27,7 @@ const flows = [
   },
 ]
 
-export function Domains() {
+export function Workflows() {
   return (
     <section className="relative px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">

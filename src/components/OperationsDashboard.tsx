@@ -1,6 +1,6 @@
 import { BarChart3, ExternalLink, Plus } from 'lucide-react'
 import { useMemo, useState, type FormEvent } from 'react'
-import { operationsRows, type OperationsRow } from '../xgewyguffwhc/qwepjl'
+import { operationsRows, type OperationsRow } from '../data/portfolioData'
 
 const researchLinks = [
   { label: 'Microsoft Power BI overview', href: 'https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview', type: 'Official Documentation' },

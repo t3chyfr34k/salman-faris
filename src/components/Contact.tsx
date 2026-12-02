@@ -1,8 +1,9 @@
-import { ArrowRight, Linkedin, Mail } from 'lucide-react'
+import { ArrowRight, Linkedin, Mail, Phone } from 'lucide-react'
 
 const contactLinks = [
   { label: 'Email', href: 'mailto:salmanfaris00785@gmail.com', icon: Mail },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/salmanfaris-abdulhakkim', icon: Linkedin },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/salmanfaris-abdulhakkim?utm_source=share_via&utm_content=profile&utm_medium=member_ios', icon: Linkedin },
+  { label: 'Call', href: 'tel:+919566685835', icon: Phone },
 ]
 
 export function Contact() {

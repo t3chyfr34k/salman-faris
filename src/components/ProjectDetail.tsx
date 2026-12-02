@@ -1,5 +1,5 @@
 import { ArrowLeft, ShieldCheck } from 'lucide-react'
-import { portfolioProjects, type PortfolioProject } from '../xgewyguffwhc/qwepjl'
+import { portfolioProjects, type PortfolioProject } from '../data/portfolioData'
 
 type ProjectDetailProps = { slug: string }
 

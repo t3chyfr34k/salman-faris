@@ -1,6 +1,6 @@
 export function Experience() {
   const roles = [
-    { when: 'Oct 2025 — Present', title: 'Trainee Engineer · AsstenLabs', detail: 'Develop REST APIs using C#/.NET, work with SQL Server, troubleshoot backend issues, and deliver Angular, API, and database changes for retail POS and omnichannel applications.' },
+    { when: 'Oct 2025 — Present', title: 'Trainee Engineer · Asten Labs', detail: 'Develop REST APIs using C#/.NET, work with SQL Server, troubleshoot backend issues, and deliver Angular, API, and database changes for retail POS and omnichannel applications.' },
     { when: 'Jan 2024 — Feb 2024', title: 'Data Analysis Intern · Cognifyz Technologies (Remote)', detail: 'Created reports and visualisations from restaurant datasets, cleaned and transformed data, and used analysis to support data-informed decisions.' },
   ]
   return <section id="experience" className="relative px-4 py-24 sm:px-6 lg:px-8"><div className="mx-auto max-w-6xl">

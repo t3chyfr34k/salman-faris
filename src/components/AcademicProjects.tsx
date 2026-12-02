@@ -1,10 +1,10 @@
-﻿const labs = [
+const labs = [
   { title: 'Eye Precaution with AI', description: 'An academic AI project exploring screen exposure, blink rate, and eye strain, with alerts and healthier screen-use recommendations.' },
   { title: 'Real-Time Communication Translator', description: 'A speech-to-text and translation project exploring multilingual speech recognition and contextual NLP.' },
-  { title: 'Meditron â€” AI-Powered Medical Chatbot', description: 'An academic conversational prototype that uses symptoms to suggest possible conditions and general health information.' },
+  { title: 'Meditron — AI-Powered Medical Chatbot', description: 'An academic conversational prototype that uses symptoms to suggest possible conditions and general health information.' },
 ]
 
-export function Labs() {
+export function AcademicProjects() {
   return (
     <section id="labs" className="relative px-4 py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">

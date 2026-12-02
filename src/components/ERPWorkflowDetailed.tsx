@@ -1,6 +1,6 @@
 import { ArrowRight, CheckCircle2, ExternalLink, Play, ServerCog } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
-import { workflowStages, type WorkflowStage } from '../xgewyguffwhc/qwepjl'
+import { workflowStages, type WorkflowStage } from '../data/portfolioData'
 
 const references = [
   ['SAP Learning', 'Discovering SAP S/4HANA Sales', 'https://learning.sap.com/learning-journeys/discovering-sap-s-4hana-sales'],

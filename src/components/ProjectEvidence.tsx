@@ -1,6 +1,6 @@
 import { ArrowRight, BarChart3, CheckCircle2, Database, ExternalLink, GitBranch, Plus, Search, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
-import { operationsRows, type OperationsRow } from '../xgewyguffwhc/qwepjl'
+import { operationsRows, type OperationsRow } from '../data/portfolioData'
 
 type EvidenceProject = 'it-support' | 'data' | 'sap'
 
